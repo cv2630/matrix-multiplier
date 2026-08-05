@@ -1,0 +1,34 @@
+[package]
+name = "matrix-multiplier"
+version = "0.1.0"
+edition = "2021"
+authors = ["Vincent Chen <vincent8@mit.edu>"]
+description = "A matrix multiplier unit implemented in Calyx"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/cv2630/matrix-multiplier"
+
+# Application dependencies
+[dependencies]
+# Basic dependency with semantic versioning
+serde = "1.0"
+
+# Dependency with specific features enabled
+tokio = { version = "1.0", features = ["full"] }
+
+# Dependency pulled directly from a git repository
+regex = { git = "https://github.com/cv2630/matrix-multiplier" }
+
+# Testing and benchmarking dependencies
+[dev-dependencies]
+assert_cmd = "2.0"
+
+# Target-specific dependencies (e.g., only compiled on Linux)
+[target.'cfg(target_os = "linux")'.dependencies]
+libloading = "0.8"
+
+# Customizing compilation settings for production builds
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
