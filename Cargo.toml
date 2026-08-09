@@ -2,6 +2,11 @@
 name = "matrix-multiplier"
 version = "0.1.0"
 edition = "2021"
+
+[[bin]]
+name = "matrix-multiplier"
+path = "src/lib.rs"
+
 authors = ["Vincent Chen <vincent8@mit.edu>"]
 description = "A matrix multiplier unit implemented in Calyx"
 license = "MIT"
@@ -13,11 +18,8 @@ repository = "https://github.com/cv2630/matrix-multiplier"
 # Basic dependency with semantic versioning
 serde = "1.0"
 
-# Dependency with specific features enabled
 tokio = { version = "1.0", features = ["full"] }
-
-# Dependency pulled directly from a git repository
-regex = { git = "https://github.com/cv2630/matrix-multiplier" }
+regex = "1"
 
 # Testing and benchmarking dependencies
 [dev-dependencies]
