@@ -29,6 +29,9 @@ assert_cmd = "2.0"
 [target.'cfg(target_os = "linux")'.dependencies]
 libloading = "0.8"
 
+[calyx]
+base = "./calyx"
+
 # Customizing compilation settings for production builds
 [profile.release]
 opt-level = 3
